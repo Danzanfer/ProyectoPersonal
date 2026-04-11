@@ -4,7 +4,92 @@ Este proyecto es una plataforma web experimental que combina mecánicas de juego
 
 ![Visualización de Clústeres K-Means](./Figure_clusters.png)
 
-## 1\. Arquitectura y Flujo de Datos
+
+## Tecnologías Utilizadas
+
+  * **Frontend:** HTML5, CSS3 (Variables, Flexbox, Grid), JavaScript.
+  * **Persistencia:** LocalStorage para gestión de sesiones y vectores.
+  * **IA/Análisis:** Python, Scikit-Learn (K-Means), Pandas, Matplotlib/Seaborn.
+  * **APIs:** Fetch API para consumo de datos climáticos.
+
+-----
+
+## Capas del Ecosistema
+
+### Interfaz y Experiencia de Usuario (Frontend)
+
+  * **Gestión de Sesión:** Implementada en `login.html` con un sistema de persistencia en `localStorage`.
+  * **Mesa de Juego:** Un simulador de Blackjack completo (`blackjack.js`) que registra victorias, derrotas y gestión de capital.
+  * **Mini-juegos de Diagnóstico:** \* **BART (Balloon Analogue Risk Task):** Un estándar en psicología para medir la toma de decisiones bajo incertidumbre.
+      * **Test de Frecuencias:** Un barrido auditivo para estimar la edad biológica auditiva del usuario.
+  * **Estilos:** Sistema modular de CSS con una estética oscura y técnica.
+  
+
+### Recolección de Datos (Vectores)
+
+El sistema transforma el comportamiento del usuario en un **Vector Conductual** visible en `tabla.html`. Cada registro incluye:
+
+  * `bj_ganadas` / `bj_perdidas`: Rendimiento en el simulador de cartas.
+  * `coins_actuales`: Capacidad de ahorro y gestión de recursos.
+  * `bart_neto`: Resultado económico en pruebas de riesgo extremo.
+  * `bart_perfil`: Etiqueta generada por la lógica de negocio basada en el score ajustado de bombeo.
+  
+## Estructura del Proyecto
+
+```text
+
+.
+
+├── css/
+
+│   ├── blackjack.css
+
+│   ├── minijuegos.css
+
+│   └── shared.css
+
+├── js/
+
+│   ├── bart.js
+
+│   ├── blackjack.js
+
+│   ├── coins.js
+
+│   ├── datos.js
+
+│   ├── errores.js
+
+│   ├── frecuencias.js
+
+│   └── weather.js
+├── clustering_results.png
+
+├── index.html
+
+├── Kmeans_vectors.py
+
+├── login.html
+
+├── minijuegos.html
+
+├── tabla.html
+
+└── tienda.html
+
+```
+
+-----
+
+### Análisis de Inteligencia Artificial (Backend/Data Science)
+
+El archivo `Kmeans_vectors.py` procesa la información recolectada utilizando la librería **Scikit-Learn**:
+
+  * **Preprocesamiento:** Uso de `StandardScaler` para normalizar las métricas de juego.
+  * **Clustering:** Implementación del algoritmo **K-Means** para agrupar a los usuarios en tres clústeres (Estratega, Casual y Agresivo).
+  
+  
+## Arquitectura y Flujo de Datos
 
 ```mermaid
 graph TD
@@ -35,68 +120,6 @@ graph TD
 ```
 
 -----
-
-## 2\. Estructura del Proyecto
-
-```text
-.
-├── css/
-│   ├── blackjack.css
-│   ├── minijuegos.css
-│   └── shared.css
-├── js/
-│   ├── bart.js
-│   ├── blackjack.js
-│   ├── coins.js
-│   ├── datos.js
-│   ├── errores.js
-│   ├── frecuencias.js
-│   └── weather.js
-├── clustering_results.png
-├── index.html
-├── Kmeans_vectors.py
-├── login.html
-├── minijuegos.html
-├── tabla.html
-└── tienda.html
-```
-
------
-
-## 3\. Tecnologías Utilizadas
-
-  * **Frontend:** HTML5, CSS3 (Variables, Flexbox, Grid), JavaScript ES6+.
-  * **Persistencia:** LocalStorage para gestión de sesiones y vectores.
-  * **IA/Análisis:** Python, Scikit-Learn (K-Means), Pandas, Matplotlib/Seaborn.
-  * **APIs:** Fetch API para consumo de datos climáticos.
-
------
-
-## 4\. Capas del Ecosistema
-
-### Interfaz y Experiencia de Usuario (Frontend)
-
-  * **Gestión de Sesión:** Implementada en `login.html` con un sistema de persistencia en `localStorage`.
-  * **Mesa de Juego:** Un simulador de Blackjack completo (`blackjack.js`) que registra victorias, derrotas y gestión de capital.
-  * **Mini-juegos de Diagnóstico:** \* **BART (Balloon Analogue Risk Task):** Un estándar en psicología para medir la toma de decisiones bajo incertidumbre.
-      * **Test de Frecuencias:** Un barrido auditivo para estimar la edad biológica auditiva del usuario.
-  * **Estilos:** Sistema modular de CSS con una estética oscura y técnica.
-
-### Recolección de Datos (Vectores)
-
-El sistema transforma el comportamiento del usuario en un **Vector Conductual** visible en `tabla.html`. Cada registro incluye:
-
-  * `bj_ganadas` / `bj_perdidas`: Rendimiento en el simulador de cartas.
-  * `coins_actuales`: Capacidad de ahorro y gestión de recursos.
-  * `bart_neto`: Resultado económico en pruebas de riesgo extremo.
-  * `bart_perfil`: Etiqueta generada por la lógica de negocio basada en el score ajustado de bombeo.
-
-### Análisis de Inteligencia Artificial (Backend/Data Science)
-
-El archivo `Kmeans_vectors.py` procesa la información recolectada utilizando la librería **Scikit-Learn**:
-
-  * **Preprocesamiento:** Uso de `StandardScaler` para normalizar las métricas de juego.
-  * **Clustering:** Implementación del algoritmo **K-Means** para agrupar a los usuarios en tres clústeres (Estratega, Casual y Agresivo).
 
 ## Requisitos Técnicos
 
