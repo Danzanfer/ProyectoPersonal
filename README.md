@@ -36,6 +36,7 @@ El sistema transforma el comportamiento del usuario en un **Vector Conductual** 
   
 ## Estructura del Proyecto
 
+```text
 .
 ├── css/
 │   ├── blackjack.css      # Estilos de la mesa de juego
@@ -56,6 +57,7 @@ El sistema transforma el comportamiento del usuario en un **Vector Conductual** 
 ├── minijuegos.html        # Hub de diagnósticos
 ├── tabla.html             # Visualización de vectores generados
 └── tienda.html            # Sistema de filtrado y transacciones
+```
 
 ### Análisis de Inteligencia Artificial (Backend/Data Science)
 
