@@ -2,7 +2,7 @@
 
 Este proyecto es una plataforma web experimental que combina mecánicas de juego clásicas con herramientas de psicología conductual y aprendizaje no supervisado. El sistema recolecta métricas de interacción del usuario para clasificar perfiles de riesgo mediante algoritmos de clustering.
 
-![Visualización de Clústeres K-Means](.Figure_clusters.png)
+![Visualización de Clústeres K-Means](./Figure_clusters.png)
 
 ## Estructura del Proyecto
 
