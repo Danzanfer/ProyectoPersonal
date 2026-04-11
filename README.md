@@ -36,50 +36,26 @@ El sistema transforma el comportamiento del usuario en un **Vector Conductual** 
   
 ## Estructura del Proyecto
 
-```text
-
 .
-
 ├── css/
-
-│   ├── blackjack.css
-
-│   ├── minijuegos.css
-
-│   └── shared.css
-
+│   ├── blackjack.css      # Estilos de la mesa de juego
+│   ├── minijuegos.css     # Estilos de BART y Tienda
+│   └── shared.css         # Variables de diseño (Dark Mode)
 ├── js/
-
-│   ├── bart.js
-
-│   ├── blackjack.js
-
-│   ├── coins.js
-
-│   ├── datos.js
-
-│   ├── errores.js
-
-│   ├── frecuencias.js
-
-│   └── weather.js
-├── clustering_results.png
-
-├── index.html
-
-├── Kmeans_vectors.py
-
-├── login.html
-
-├── minijuegos.html
-
-├── tabla.html
-
-└── tienda.html
-
-```
-
------
+│   ├── bart.js            # Lógica de toma de riesgo (Balloon Task)
+│   ├── blackjack.js       # Simulador de cartas y apuestas
+│   ├── coins.js           # Sistema global de economía
+│   ├── datos.js           # Módulo de captura conductual
+│   ├── errores.js         # Clases POO y manejo de excepciones
+│   ├── frecuencias.js     # Test de barrido auditivo
+│   └── weather.js         # Integración con API de Clima
+├── clustering_results.png # Visualización del modelo IA
+├── index.html             # Dashboard principal (Blackjack)
+├── Kmeans_vectors.py      # Script de Clustering (K-Means)
+├── login.html             # Control de acceso y persistencia
+├── minijuegos.html        # Hub de diagnósticos
+├── tabla.html             # Visualización de vectores generados
+└── tienda.html            # Sistema de filtrado y transacciones
 
 ### Análisis de Inteligencia Artificial (Backend/Data Science)
 
@@ -91,35 +67,38 @@ El archivo `Kmeans_vectors.py` procesa la información recolectada utilizando la
   
 ## Arquitectura y Flujo de Datos
 
+<center>
+
 ```mermaid
 graph TD
-    %% Definición de Nodos principales
-    Index[index.html <br/><i>Lista & Búsqueda</i>]
-    Fav[favoritos.html <br/><i>Mis Favoritos</i>]
-    Desc[descripcion.html <br/><i>Detalles de Película</i>]
-    LS[(Local Storage)]
-    IMDb{{Web de IMDb}}
-
-    %% Relaciones y flujo de datos
-    Index -- "Escribe: pelicula_fav" --> LS
-    Index -- "Escribe: pelicula_seleccionada" --> LS
+    %% Nodos de Interfaz
+    Login[login.html <br/><i>Validación de Sesión</i>]
+    BJ[index.html <br/><i>blackjack.js</i>]
+    Mini[minijuegos.html <br/><i>bart.js / frecuencias.js</i>]
+    Tienda[tienda.html <br/><i>coins.js / Buscador</i>]
+    Tabla[tabla.html <br/><i>datos.js</i>]
     
-    LS -- "Lee: pelicula_fav" --> Fav
-    LS -- "Lee: pelicula_seleccionada" --> Desc
-
-    %% Navegación de usuario
-    Index -- "Botón Favoritos" --> Fav
-    Index -- "Botón Ver Detalles" --> Desc
+    %% Almacenamiento
+    LS[(Local Storage <br/>jugador_actual / coins / bj_stats)]
     
-    Fav -- "Botón Eliminar" --> LS
-    Desc -- "Botón Ver en IMDb" --> IMDb
+    %% Análisis
+    IA{{Kmeans_vectors.py <br/>Scikit-Learn}}
 
-    %% Estilo
-    style LS fill:#f9f,stroke:#333,stroke-width:2px,color:#000
-    style IMDb fill:#f1c40f,stroke:#333,color:#000
+    %% Flujo
+    Login --> LS
+    BJ -- "Actualiza bj_stats" --> LS
+    Mini -- "Registra perfil de riesgo" --> LS
+    Tienda -- "Filtra historial & Suma saldo" --> LS
+    
+    LS -- "Renderiza Tabla de Vectores" --> Tabla
+    LS -- "Exportación CSV" --> IA
+
+    %% Estilos
+    style LS fill:#f0c040,stroke:#333,color:#000
+    style IA fill:#50fa7b,stroke:#333,color:#000
 ```
 
------
+</center>
 
 ## Requisitos Técnicos
 
