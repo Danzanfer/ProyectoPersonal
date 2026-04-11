@@ -1,0 +1,23 @@
+/* Reset y variables globales */
+*, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+:root {
+  --gold:   #f0c040;
+  --gold2:  #c89a20;
+  --red:    #e63946;
+  --green:  #50fa7b;
+  --bg:     #0e0e14;
+  --panel:  #16161e;
+  --border: #2a2a3a;
+  --text:   #f0ece0;
+  --muted:  #7a8070;
+  --mono:   'Space Mono', monospace;
+  --round:  'Nunito', sans-serif;
+}
+
+body {
+  font-family: var(--round);
+  color: var(--text);
+  min-height: 100vh;
+  background: var(--bg);
+}
