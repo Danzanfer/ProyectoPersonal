@@ -81,7 +81,6 @@ function bartRender() {
   const g   = GLOBOS[bartIdx];
   const pct = Math.min(pompadas / limiteGlobo, 1);
   const r   = 28 + pct * 80;
-  const barColor = pct < 0.4 ? '#50fa7b' : pct < 0.7 ? '#f0c040' : '#e63946';
 
   P.innerHTML = `
     <h2>🎈 BART — Globo ${bartIdx+1}/5</h2>
@@ -91,7 +90,7 @@ function bartRender() {
     </div>
 
     <div style="font-family:var(--mono);font-size:0.6rem;color:var(--muted)">
-      ${g.label} · explota entre ${g.min}–${g.max} infladas
+      ${g.label}
     </div>
 
     <div class="globo-escena">
@@ -102,17 +101,7 @@ function bartRender() {
         <ellipse cx="${r*0.6+12}" cy="${r*0.55+12}" rx="${r*0.18}" ry="${r*0.11}" fill="white" opacity="0.35"/>
         <path    d="M${r+12} ${r*2+12} Q${r+22} ${r*2+30} ${r+12} ${r*2+46}"
                  stroke="${g.color}" stroke-width="1.5" fill="none" opacity="0.7"/>
-        ${pct > 0.7 ? `<text x="${r+12}" y="${r+16}" text-anchor="middle" font-size="${r*0.35}" fill="rgba(255,255,255,0.6)">⚠️</text>` : ''}
       </svg>
-    </div>
-
-    <div style="width:100%;display:flex;flex-direction:column;gap:4px">
-      <div style="font-family:var(--mono);font-size:0.5rem;color:var(--muted);display:flex;justify-content:space-between">
-        <span>riesgo</span><span>${Math.round(pct*100)}%</span>
-      </div>
-      <div class="globo-track">
-        <div class="globo-track-fill" style="width:${pct*100}%;background:${barColor}"></div>
-      </div>
     </div>
 
     <div class="globo-stats">
